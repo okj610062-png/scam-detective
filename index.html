@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scam Detective — Can you spot the AI-era scam?</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b27;--ink:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--ok:#3fb950;--bad:#f85149;--gold:#e3b341}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  #app{width:100%;max-width:420px;min-height:100vh;display:flex;flex-direction:column;position:relative;padding-bottom:24px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #21283b;position:sticky;top:0;background:var(--bg);z-index:10}
+  .brand{font-weight:800;font-size:18px;letter-spacing:-.4px}
+  .brand span{color:var(--acc)}
+  .hud{display:flex;gap:12px;font-size:13px;color:var(--dim);align-items:center}
+  .hud b{color:var(--ink);font-size:15px}
+  .streak{color:var(--gold)}
+  .wrap{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid #21283b;border-radius:16px;padding:16px}
+  .lvl-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 9px;border-radius:99px;background:#1f6feb33;color:var(--acc);margin-bottom:10px}
+  .lvl-tag.voice{background:#f8514933;color:#ff7b72}
+  .lvl-tag.img{background:#e3b34133;color:var(--gold)}
+  .lvl-tag.text{background:#3fb95033;color:var(--ok)}
+  .msg{background:#0b0f17;border:1px solid #21283b;border-radius:14px;padding:14px;margin:10px 0;line-height:1.55;font-size:14.5px;word-wrap:break-word}
+  .msg .from{font-size:12px;color:var(--dim);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#58a6ff,#bc8cff);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+  .chatbubble{position:relative}
+  .chatbubble::before{content:'';position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-radius:14px 0 0 0;background:inherit;border:inherit}
+  .q{font-size:15px;font-weight:600;margin-top:4px}
+  .choices{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .btn{appearance:none;border:1px solid #2d333b;background:#1c2129;color:var(--ink);padding:13px 16px;border-radius:12px;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:10px}
+  .btn:active{transform:scale(.98)}
+  .btn.correct{border-color:var(--ok);background:#3fb95022}
+  .btn.wrong{border-color:var(--bad);background:#f8514922}
+  .btn .ic{font-size:17px}
+  .verdict{border-radius:14px;padding:14px;font-size:13.5px;line-height:1.6;display:none;margin-top:12px}
+  .verdict.show{display:block;animation:pop .25s ease}
+  .verdict.good{background:#3fb95018;border:1px solid #3fb95055}
+  .verdict.bad{background:#f8514918;border:1px solid #f8514955}
+  .verdict b.vt{display:block;font-size:14.5px;margin-bottom:6px}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .next{margin-top:auto}
+  .big{width:100%;justify-content:center;border:none;background:var(--acc);color:#05080d;font-weight:800;border-radius:14px;padding:15px}
+  .nextbtn{display:none;margin-top:14px}
+  .nextbtn.show{display:flex}
+  .bar{height:5px;background:#21283b;border-radius:99px;overflow:hidden;margin:4px 0 2px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#bc8cff);border-radius:99px;transition:width .3s}
+  .prog{font-size:11.5px;color:var(--dim);text-align:center;margin-bottom:6px}
+  .center{text-align:center;padding-top:8vh}
+  .logo{font-size:52px;margin-bottom:8px}
+  h1{font-size:26px;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--dim);font-size:14px;line-height:1.6;margin-bottom:22px}
+  .stats{display:flex;gap:10px;margin-bottom:22px}
+  .stat{flex:1;background:var(--card);border:1px solid #21283b;border-radius:14px;padding:14px 8px}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .foot{margin-top:auto;padding:14px 16px 0;text-align:center;color:var(--dim);font-size:11px}
+  .foot a{color:var(--acc);text-decoration:none}
+  .edu{background:#1f6feb14;border:1px solid #1f6feb44;border-radius:14px;padding:14px;font-size:13px;line-height:1.65;margin-top:12px}
+  .edu b{color:var(--acc)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .badge{font-size:12px;background:var(--card);border:1px solid #21283b;padding:6px 12px;border-radius:99px}
+  .badge.on{border-color:var(--gold);color:var(--gold)}
+  .sh{display:flex;gap:10px;margin-top:16px}
+  .sh .btn{flex:1;justify-content:center;text-align:center}
+  .heart{font-size:16px}
+  .dead{color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="app.js"></script>
+</body>
+</html>
