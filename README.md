@@ -37,3 +37,9 @@ Then visit http://localhost:8000.
 ## License
 
 MIT
+
+## Live
+
+Play it now: **https://okj610062-png.github.io/scam-detective/**
+
+Screenshots of the live game are in `screenshots/`.
