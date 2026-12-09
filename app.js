@@ -193,7 +193,7 @@
       '</div>' +
       (state.done ? '<button class="btn big" id="again">\ud83d\udd01 Play again</button>' : '<button class="btn big" id="start">\u25b6\ufe0f Start the hunt</button>') +
       '<div class="badges">' + rankBadge() + '</div>' +
-      '<p class="foot">Built for the <a href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">poidh #1586</a> bounty \u00b7 free education, no tracking \u00b7 open source</p>' +
+      '<p class="foot">Built for the <a href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">poidh bounty #1586</a> \u00b7 free education, no tracking \u00b7 <a href="https://github.com/okj610062-png/scam-detective" target="_blank" rel="noopener">open source</a></p>' +
       '</div>';
     root.innerHTML = html;
     var b = document.getElementById(state.done ? 'again' : 'start');

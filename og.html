@@ -1,0 +1,37 @@
+<!-- Open Graph image generator: renders the share card in the browser -->
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>OG</title></head>
+<body style="margin:0">
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+function draw(score) {
+  var c = document.getElementById('c');
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 1200, 630);
+  g.addColorStop(0, '#0d1117');
+  g.addColorStop(1, '#101c33');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 1200, 630);
+  x.fillStyle = '#58a6ff';
+  x.font = 'bold 64px sans-serif';
+  x.fillText('🔍 Scam Detective', 80, 170);
+  x.fillStyle = '#e6edf3';
+  x.font = '42px sans-serif';
+  x.fillText('Can you spot the AI-era scam?', 80, 260);
+  x.font = '36px sans-serif';
+  x.fillText('12 real-life scenarios: smishing, deepfakes,', 80, 340);
+  x.fillText('voice clones, fake airdrops & more.', 80, 396);
+  if (score !== null) {
+    x.fillStyle = '#e3b341';
+    x.font = 'bold 96px sans-serif';
+    x.fillText(score + '/12', 80, 540);
+  }
+  x.fillStyle = '#8b949e';
+  x.font = '30px sans-serif';
+  x.fillText('poidh.xyz/base/bounty/1586', 80, 596);
+}
+draw(new URLSearchParams(location.search).get('score'));
+</script>
+</body>
+</html>
